@@ -12,8 +12,27 @@
 <body>
   <canvas id="stage"></canvas>
   <div class="spacer"></div>
+  <svg id="survey" aria-hidden="true">
+    <line id="svL1" />
+    <text id="svT1">span: 4.1 m</text>
+    <line id="svL2" class="red" />
+    <text id="svT2" class="red">wax: 62&#176;c</text>
+  </svg>
+  <div class="chapter" id="chapter">he built wings.</div>
+  <div class="finale" id="finale">
+    <div class="big">we built wings again<span class="dot">.</span></div>
+    <div class="gav">gavika</div>
+  </div>
+  <div class="ruler" id="ruler">
+    <div class="tick" style="top:0%"></div>
+    <div class="tick" style="top:25%"></div>
+    <div class="tick" style="top:50%"></div>
+    <div class="tick" style="top:75%"></div>
+    <div class="tick" style="top:100%"></div>
+    <div class="mark" id="rulerMark"></div>
+  </div>
   <div class="word">icarvs<span class="dot">.</span></div>
-  <div class="tag" id="tag">gate 0 — scroll</div>
+  <div class="tag" id="tag">01 &#183; flesh</div>
   <div class="msg" id="msg"></div>
   <script type="module" src="/src/main.js"></script>
 </body>
