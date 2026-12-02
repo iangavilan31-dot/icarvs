@@ -183,7 +183,7 @@ async function boot() {
     const imgs = await Promise.all(PLATES.map(loadImage));
     built = buildParticles(imgs, COUNT);
   } catch (err) {
-    msg.textContent = 'the foundry has not run.\n\nset OPENAI_API_KEY, then:\nnpm run foundry -- --full';
+    msg.textContent = 'the artwork could not be loaded. refresh the page to try again.';
     console.error(err);
     return;
   }

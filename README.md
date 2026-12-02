@@ -1,27 +1,21 @@
 # ICARVS
 
-Awwwards-bar art/manifesto scroll experience: a photorealistic Icarus transforms down an
-abstraction ladder — photo → marble → facet → wire → point — as ONE persistent
-colored-particle material. Special Elite lowercase voice, cream / ink / one red, flat red
-sun as the continuity anchor. Ends in a Gavika mark.
+ICARVS is a scroll-driven study of Icarus. The figure moves through five forms, from a photographic plate to marble, facets, wire and a point cloud. A red sun stays fixed as the figure changes. The final scene resolves into the Gavika mark.
 
-- Port: **5130** (strict — if taken, it's already running; never reassign)
-- Stack: Vite + three.js (vanilla)
-- Design law: `ObsidianPKM\claude-refs\memory\feedback_ui_design.md` (2026-07-10 north star)
+## Run locally
 
-## Pipeline
+```sh
+npm ci
+npm run dev
+```
 
-1. **Foundry (offline, needs `OPENAI_API_KEY`):** `npm run foundry`
-   Generates `public/plates/00-photo.png`, then EDITS the same plate down the ladder
-   (`01-marble.png`; `-- --full` adds `02-facet` + `03-wire`). Editing the master —
-   never regenerating — is what keeps the composition locked. Key stays in env; nothing
-   ships to the client. `FOUNDRY_QUALITY=high` for final plates.
-2. **Runtime:** `npm run dev` → http://localhost:5130
-   The browser samples the plates into ~130k colored particles and morphs them in a
-   vertex shader, scrubbed by scroll.
+Open [localhost on port 5130](http://localhost:5130). The development server and production preview both use this port in strict mode.
 
-## Gate 0 (current state)
+## Build and preview
 
-The spike Ian judges before anything else is built: photo-dust dissolving into
-marble-dust on scroll. If plate consistency or the photo-particle look doesn't hit,
-the concept dies here for pennies.
+```sh
+npm run build
+npm run preview
+```
+
+Vite writes the static site to `dist/`. The four image plates used by the artwork are included in `public/plates/`. The Three.js scene samples them into particles and interpolates their positions and colors in a shader as you scroll. The scene logic is in `src/main.js` and its styling is in `src/style.css`.
